@@ -2,6 +2,10 @@
 
 A [Vale](https://vale.sh) style package for wording, punctuation, and heading checks. Repositories load it at a tagged release, so every project applies the same rules and a rule change reaches them from one place.
 
+## Scope
+
+This is one author's house style, maintained for their own repositories. The rules change when those repositories need it. Anyone may use the package under the MIT license, pinned to a tag. Requests to change or add rules are not taken; fork the package to change one.
+
 ## Rules
 
 | Rule | Checks | Reason |
