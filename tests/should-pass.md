@@ -26,6 +26,8 @@ seamless cutting-edge delve
 
 ## `v1`: Read-only
 
+## v1: Read-only
+
 ## Stage 0: Scaffold
 
 ## [0.9.0-beta.2] - 2026-01-15
