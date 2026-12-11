@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.4.0] - Unreleased
+## [0.4.0] - 2026-12-11
 
 - The package now needs Vale 3.30.0 or later, which reads a bare leading version in a heading (`v0.3.6 release notes`), so it no longer needs backticks.
 - A repository can turn on one rule for a file type, as `HouseStyle.Dashes = YES` in its section; replace any local copy of a rule with that.
