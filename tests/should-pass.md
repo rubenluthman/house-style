@@ -32,6 +32,8 @@ seamless cutting-edge delve
 
 ## [0.9.0-beta.2] - 2026-01-15
 
+## [0.1.0] - Unreleased
+
 ## [WON'T IMPLEMENT] Remote file export
 
 ## Vale – a prose linter

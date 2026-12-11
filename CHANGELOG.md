@@ -2,6 +2,8 @@
 
 ## [0.3.10] - Unreleased
 
+- `Headings` accepts `Unreleased` after a version, as in `[0.4.0] - Unreleased`, which Vale 3.29.0 and later flagged.
+
 ## [0.3.9] - 2026-11-25
 
 - `Headings` again accepts listed names joined by a slash, such as `React/Swift setup`.
