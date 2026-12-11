@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.1] - Unreleased
+
+- Add `.vale/styles/config/grammars` to `.gitignore`: `vale sync` now installs a grammar there for each code file type a repository checks.
+
 ## [0.4.0] - 2026-12-11
 
 - The package now needs Vale 3.30.0 or later, which reads a bare leading version in a heading (`v0.3.6 release notes`), so it no longer needs backticks.

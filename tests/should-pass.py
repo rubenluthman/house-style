@@ -5,5 +5,6 @@ A seamless string we delve into.
 """
 
 
-def f():
-    """A seamless one-line docstring."""
+def delve():
+    """Return the name."""
+    return NAME

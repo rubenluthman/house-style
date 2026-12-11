@@ -14,6 +14,8 @@ have="$(vale --version | sed 's/^vale version //')"
 # Fixtures hold @@EMDASH@@ so the repository itself never contains U+2014.
 work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT
 cp -R HouseStyle .vale.ini "$work/"
+# Consumers run vale sync, which installs a grammar per code file type; without one, Vale reads .py comments differently.
+(cd "$work" && vale sync >/dev/null) || fail "vale sync could not install the grammars"
 mkdir "$work/tests"
 for f in tests/*; do
   sed $'s/@@EMDASH@@/\xe2\x80\x94/g' "$f" > "$work/$f"
@@ -64,12 +66,12 @@ echo "4. ShouldPass.swift raises no alerts..."
 out="$(run tests/ShouldPass.swift)"
 [ "$(echo "$out" | jq 'length')" = "0" ] || fail "unexpected alerts: $(echo "$out" | jq -c '[.[][] | {Line,Match}]')"
 
-echo "4c. .txt and .py: the word rules and Dashes, never Headings; in .py the word rules read # comments and multi-line docstrings, not strings..."
+echo "4c. .txt and .py: the word rules and Dashes, never Headings; in .py the word rules read # comments and docstrings, not strings or code..."
 out="$(run tests/should-alert.txt)"
 [ "$(echo "$out" | jq -c '[.[][] | .Check] | sort')" = '["HouseStyle.Dashes","HouseStyle.Filler","HouseStyle.Promotional"]' ] \
   || fail "should-alert.txt: unexpected checks: $(echo "$out" | jq -c '[.[][] | {Line,Check}]')"
 out="$(run tests/should-alert.py)"
-[ "$(echo "$out" | jq -c '[.[][] | "\(.Line) \(.Check)"] | sort')" = '["2 HouseStyle.Dashes","2 HouseStyle.Promotional","5 HouseStyle.Dashes","5 HouseStyle.Promotional","6 HouseStyle.Filler","7 HouseStyle.Dashes"]' ] \
+[ "$(echo "$out" | jq -c '[.[][] | "\(.Line) \(.Check)"] | sort')" = '["11 HouseStyle.Promotional","12 HouseStyle.Filler","2 HouseStyle.Dashes","2 HouseStyle.Promotional","5 HouseStyle.Dashes","5 HouseStyle.Promotional","6 HouseStyle.Filler","7 HouseStyle.Dashes"]' ] \
   || fail "should-alert.py: unexpected checks: $(echo "$out" | jq -c '[.[][] | {Line,Check}]')"
 for f in tests/should-pass.txt tests/should-pass.py; do
   out="$(run "$f")"

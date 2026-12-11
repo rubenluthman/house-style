@@ -32,14 +32,14 @@ Packages = https://github.com/rubenluthman/house-style/releases/download/v0.4.0/
 BasedOnStyles = HouseStyle
 ```
 
-Add `.vale/styles/HouseStyle` to `.gitignore`; `vale sync` restores it. Run `vale sync` again whenever the pinned release changes, not only when the style folder is missing; otherwise a version bump keeps running the old cached rules. The pattern: compare the `Packages` line in `.vale.ini` with a `.pin` stamp that the repository's verification script writes inside `.vale/styles/HouseStyle/` after each successful sync, and resync when they differ. Run `vale --output=JSON .` or plain `vale .` in that script. To check a file type with one rule alone, turn that rule on in a section with no `BasedOnStyles`, instead of keeping a local copy of it:
+Add `.vale/styles/HouseStyle` and `.vale/styles/config/grammars` to `.gitignore`; `vale sync` restores both. Vale 3.30.0's `sync` downloads a grammar into the second folder for each code file type the `.vale.ini` checks, and Vale reads those files' comments with it. Run `vale sync` again whenever the pinned release changes, not only when the style folder is missing; otherwise a version bump keeps running the old cached rules. The pattern: compare the `Packages` line in `.vale.ini` with a `.pin` stamp that the repository's verification script writes inside `.vale/styles/HouseStyle/` after each successful sync, and resync when they differ. Run `vale --output=JSON .` or plain `vale .` in that script. To check a file type with one rule alone, turn that rule on in a section with no `BasedOnStyles`, instead of keeping a local copy of it:
 
 ```ini
 [*.{ts,js,svelte,css,html,json,sql}]
 HouseStyle.Dashes = YES
 ```
 
-In `.txt` files `Promotional`, `Filler` and `Dashes` run, and `Headings` never does. In `.py` files `Dashes` reads everything, while `Promotional` and `Filler` read `#` comments and multi-line docstrings, not strings or one-line docstrings. A one-line docstring also throws off Vale 3.30.0's reading of what follows it: those two rules can skip later comments or read code as comment text.
+In `.txt` files `Promotional`, `Filler` and `Dashes` run, and `Headings` never does. In `.py` files `Dashes` reads everything, while `Promotional` and `Filler` read `#` comments and docstrings, not strings or code. Without the grammar `vale sync` installs, Vale guesses comments from their delimiters and misses one-line docstrings and the comments after them.
 
 Add local rules only for checks this package does not have. List `vale` as a verification dependency in the repository's `AGENTS.md`.
 
