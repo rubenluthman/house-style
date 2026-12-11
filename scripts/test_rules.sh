@@ -15,7 +15,7 @@ have="$(vale --version | sed 's/^vale version //')"
 work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT
 cp -R HouseStyle .vale.ini "$work/"
 mkdir "$work/tests"
-for f in tests/*.md tests/*.swift; do
+for f in tests/*; do
   sed $'s/@@EMDASH@@/\xe2\x80\x94/g' "$f" > "$work/$f"
 done
 
@@ -63,6 +63,28 @@ echo "$out" | jq -e '[.[][] | select(.Check=="HouseStyle.Filler" and (.Match|asc
 echo "4. ShouldPass.swift raises no alerts..."
 out="$(run tests/ShouldPass.swift)"
 [ "$(echo "$out" | jq 'length')" = "0" ] || fail "unexpected alerts: $(echo "$out" | jq -c '[.[][] | {Line,Match}]')"
+
+echo "4c. .txt and .py: the word rules and Dashes, never Headings; in .py the word rules read # comments and multi-line docstrings, not strings..."
+out="$(run tests/should-alert.txt)"
+[ "$(echo "$out" | jq -c '[.[][] | .Check] | sort')" = '["HouseStyle.Dashes","HouseStyle.Filler","HouseStyle.Promotional"]' ] \
+  || fail "should-alert.txt: unexpected checks: $(echo "$out" | jq -c '[.[][] | {Line,Check}]')"
+out="$(run tests/should-alert.py)"
+[ "$(echo "$out" | jq -c '[.[][] | "\(.Line) \(.Check)"] | sort')" = '["2 HouseStyle.Dashes","2 HouseStyle.Promotional","5 HouseStyle.Dashes","5 HouseStyle.Promotional","6 HouseStyle.Filler","7 HouseStyle.Dashes"]' ] \
+  || fail "should-alert.py: unexpected checks: $(echo "$out" | jq -c '[.[][] | {Line,Check}]')"
+for f in tests/should-pass.txt tests/should-pass.py; do
+  out="$(run "$f")"
+  [ "$(echo "$out" | jq 'length')" = "0" ] || fail "$f: unexpected alerts: $(echo "$out" | jq -c '[.[][] | {Line,Match}]')"
+done
+
+echo "4d. web file types turn on Dashes alone..."
+for spec in ts:2 js:2 svelte:3 css:2 html:3 json:2 sql:2; do
+  ext="${spec%:*}" want_dashes="${spec#*:}"
+  out="$(run "tests/should-alert.$ext")"
+  [ "$(count "$out" HouseStyle.Dashes)" = "$want_dashes" ] || fail "should-alert.$ext: expected $want_dashes Dashes alerts, got $(count "$out" HouseStyle.Dashes)"
+  [ "$(echo "$out" | jq '[.[][]] | length')" = "$want_dashes" ] || fail "should-alert.$ext: a rule other than Dashes alerted"
+  out="$(run "tests/should-pass.$ext")"
+  [ "$(echo "$out" | jq 'length')" = "0" ] || fail "should-pass.$ext: unexpected alerts: $(echo "$out" | jq -c '[.[][] | {Line,Check}]')"
+done
 
 echo "4b. the repository's own docs raise no alerts (tests/ is excluded: its fixtures are meant to alert)..."
 docs=()

@@ -12,7 +12,7 @@ This is one author's house style, maintained for their own repositories. The rul
 | :--- | :--- | :--- |
 | `HouseStyle.Promotional` | Promotional and generic phrasing, such as `seamless` or `cutting-edge` | Claims of quality without evidence tell the reader nothing. Name the property or behavior instead. |
 | `HouseStyle.Filler` | Vague filler and stock figures of speech, such as `delve` or `testament to` | Padding delays the fact the sentence is there to state. |
-| `HouseStyle.Dashes` | The em dash (U+2014) in Markdown and Swift, including code spans and string literals | House typography uses a spaced en dash ( – ), as in Swedish and British usage. |
+| `HouseStyle.Dashes` | The em dash (U+2014), including code spans, comments and string literals | House typography uses a spaced en dash ( – ), as in Swedish and British usage. |
 | `HouseStyle.Headings` | Markdown headings that break sentence case, at `error` level | American technical style guides write headings in sentence case. One convention keeps every document consistent. |
 
 Rules live only in `HouseStyle/*.yml`. `Promotional` and `Filler` skip code spans, fenced blocks and Swift string literals, and check Swift comments. `Dashes` uses the `raw` scope, so it also covers code and string literals; write the escape `\u{2014}` in Swift when the character itself is needed. Consumers need no config beyond the pin and `BasedOnStyles = HouseStyle` for the file types they check.
@@ -26,13 +26,25 @@ Pin a release in `.vale.ini`, then run `vale sync`:
 ```ini
 StylesPath = .vale/styles
 MinAlertLevel = error
-Packages = https://github.com/rubenluthman/house-style/releases/download/v0.3.9/HouseStyle.zip
+Packages = https://github.com/rubenluthman/house-style/releases/download/v0.4.0/HouseStyle.zip
 
 [*.md]
 BasedOnStyles = HouseStyle
 ```
 
-Add `.vale/styles/HouseStyle` to `.gitignore`; `vale sync` restores it. Run `vale sync` again whenever the pinned release changes, not only when the style folder is missing; otherwise a version bump keeps running the old cached rules. The pattern: compare the `Packages` line in `.vale.ini` with a `.pin` stamp that the repository's verification script writes inside `.vale/styles/HouseStyle/` after each successful sync, and resync when they differ. Run `vale --output=JSON .` or plain `vale .` in that script. Add local rules only for file types this package does not cover. List `vale` as a verification dependency in the repository's `AGENTS.md`.
+Add `.vale/styles/HouseStyle` to `.gitignore`; `vale sync` restores it. Run `vale sync` again whenever the pinned release changes, not only when the style folder is missing; otherwise a version bump keeps running the old cached rules. The pattern: compare the `Packages` line in `.vale.ini` with a `.pin` stamp that the repository's verification script writes inside `.vale/styles/HouseStyle/` after each successful sync, and resync when they differ. Run `vale --output=JSON .` or plain `vale .` in that script. To check a file type with one rule alone, turn that rule on in a section with no `BasedOnStyles`, instead of keeping a local copy of it:
+
+```ini
+[*.{ts,js,svelte,css,html,json,sql}]
+HouseStyle.Dashes = YES
+
+[formats]
+svelte = html
+```
+
+In `.txt` files `Promotional`, `Filler` and `Dashes` run, and `Headings` never does. In `.py` files `Dashes` reads everything, while `Promotional` and `Filler` read `#` comments and multi-line docstrings, not strings or one-line docstrings. A one-line docstring also throws off Vale 3.30.0's reading of what follows it: those two rules can skip later comments or read code as comment text.
+
+Add local rules only for checks this package does not have. List `vale` as a verification dependency in the repository's `AGENTS.md`.
 
 ### CI and local runs
 
