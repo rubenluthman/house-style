@@ -3,7 +3,7 @@
 ## [0.4.0] - Unreleased
 
 - The package now needs Vale 3.30.0 or later, which reads a bare leading version in a heading (`v0.3.6 release notes`), so it no longer needs backticks.
-- The `Headings` message names no company.
+- `Headings` fails on any miscased word, where one slipped through a heading of five or more words, and now accepts `Claude Code`, `GitHub Actions`, `iOS Simulator`, `Google Docs`, `Google Slides`, `Node`, sub-item numbers such as `1b.` and prefixed acronyms such as `pre-ASR`. Its message names no company.
 
 ## [0.3.10] - 2026-12-11
 

@@ -34,7 +34,7 @@ seamless cutting-edge delve
 
 ## [0.1.0] - Unreleased
 
-## [WON'T IMPLEMENT] Remote file export
+## [WON'T IMPLEMENT] remote file export
 
 ## Vale – a prose linter
 
@@ -95,3 +95,21 @@ seamless cutting-edge delve
 ## macOS/iOS builds
 
 ## v0.3.6 release notes
+
+## One Claude Code setup
+
+## CI runner discipline (GitHub Actions)
+
+## Runs on iOS Simulator
+
+## Quickstart: How to use in Google Docs
+
+## Starters for Google Slides
+
+## Code run by Node
+
+## Swift/Node setup
+
+## 1b. Layout geometry and host calls
+
+## Speech recognition and pre-ASR priming
