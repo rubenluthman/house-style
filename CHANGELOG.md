@@ -1,5 +1,7 @@
 # Changelog
 
+## [0.4.0] - Unreleased
+
 ## [0.3.10] - 2026-12-11
 
 - `Headings` accepts `Unreleased` after a version, as in `[0.4.0] - Unreleased`, which Vale 3.29.0 and later flagged.
