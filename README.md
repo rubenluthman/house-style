@@ -37,9 +37,6 @@ Add `.vale/styles/HouseStyle` to `.gitignore`; `vale sync` restores it. Run `val
 ```ini
 [*.{ts,js,svelte,css,html,json,sql}]
 HouseStyle.Dashes = YES
-
-[formats]
-svelte = html
 ```
 
 In `.txt` files `Promotional`, `Filler` and `Dashes` run, and `Headings` never does. In `.py` files `Dashes` reads everything, while `Promotional` and `Filler` read `#` comments and multi-line docstrings, not strings or one-line docstrings. A one-line docstring also throws off Vale 3.30.0's reading of what follows it: those two rules can skip later comments or read code as comment text.
