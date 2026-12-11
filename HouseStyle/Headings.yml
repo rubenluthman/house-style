@@ -1,5 +1,5 @@
 extends: capitalization
-message: "'%s' should use sentence case: capitalize the first word, the first word after a colon, and proper nouns only. American technical style guides, including Microsoft's and Google's, write headings this way, and one convention keeps every document consistent."
+message: "'%s' should use sentence case: capitalize the first word, the first word after a colon, and proper nouns only. American technical style guides write headings this way, and one convention keeps every document consistent."
 level: error
 scope: heading
 match: $sentence

@@ -13,7 +13,7 @@ This is one author's house style, maintained for their own repositories. The rul
 | `HouseStyle.Promotional` | Promotional and generic phrasing, such as `seamless` or `cutting-edge` | Claims of quality without evidence tell the reader nothing. Name the property or behavior instead. |
 | `HouseStyle.Filler` | Vague filler and stock figures of speech, such as `delve` or `testament to` | Padding delays the fact the sentence is there to state. |
 | `HouseStyle.Dashes` | The em dash (U+2014) in Markdown and Swift, including code spans and string literals | House typography uses a spaced en dash ( – ), as in Swedish and British usage. |
-| `HouseStyle.Headings` | Markdown headings that break sentence case, at `error` level | American technical style guides, including Microsoft's and Google's, write headings in sentence case. One convention keeps every document consistent. |
+| `HouseStyle.Headings` | Markdown headings that break sentence case, at `error` level | American technical style guides write headings in sentence case. One convention keeps every document consistent. |
 
 Rules live only in `HouseStyle/*.yml`. `Promotional` and `Filler` skip code spans, fenced blocks and Swift string literals, and check Swift comments. `Dashes` uses the `raw` scope, so it also covers code and string literals; write the escape `\u{2014}` in Swift when the character itself is needed. Consumers need no config beyond the pin and `BasedOnStyles = HouseStyle` for the file types they check.
 
