@@ -93,3 +93,5 @@ seamless cutting-edge delve
 ## Swift/read access
 
 ## macOS/iOS builds
+
+## v0.3.6 release notes

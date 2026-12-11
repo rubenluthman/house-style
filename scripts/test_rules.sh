@@ -5,6 +5,11 @@ cd "$(dirname "$0")/.."
 command -v vale >/dev/null || { echo "vale not installed (brew install vale)"; exit 1; }
 command -v jq >/dev/null || { echo "jq not installed (brew install jq)"; exit 1; }
 fail() { echo "FAIL: $*"; exit 1; }
+# CI installs the version in rules.yml; another local version can pass what CI fails.
+want="$(sed -n 's|.*releases/download/v\([0-9.]*\)/.*|\1|p' .github/workflows/rules.yml)"
+have="$(vale --version | sed 's/^vale version //')"
+[ -n "$want" ] || fail "no Vale version found in .github/workflows/rules.yml"
+[ "$have" = "$want" ] || fail "local Vale is $have, but rules.yml installs $want"
 
 # Fixtures hold @@EMDASH@@ so the repository itself never contains U+2014.
 work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT

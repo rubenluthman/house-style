@@ -2,6 +2,8 @@
 
 ## [0.4.0] - Unreleased
 
+- The package now needs Vale 3.30.0 or later, which reads a bare leading version in a heading (`v0.3.6 release notes`), so it no longer needs backticks.
+
 ## [0.3.10] - 2026-12-11
 
 - `Headings` accepts `Unreleased` after a version, as in `[0.4.0] - Unreleased`, which Vale 3.29.0 and later flagged.
