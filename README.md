@@ -45,7 +45,7 @@ Add local rules only for checks this package does not have. List `vale` as a ver
 
 ### CI and local runs
 
-A repository that takes outside contributions (it has a `CONTRIBUTING.md` at the root) runs the prose check in CI, on changes to the prose file types the repository checks (for example `**.md`), plus `.vale.ini`. The workflow installs a pinned Vale release and checks its SHA-256 before running it.
+A repository that takes outside contributions (it has a `CONTRIBUTING.md` at the root) runs the prose check in CI, in the shared commit-checks workflow, on every push to `main` and every pull request. The workflow installs a pinned Vale release and checks its SHA-256 before running it.
 
 Where CI runs the check, the local verification script skips the Vale step with a notice when `vale` is missing (the notice says `brew install vale`). It fails on a missing `vale` only when the `CI` environment variable is set. Any other repository keeps failing locally when `vale` is missing.
 

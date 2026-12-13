@@ -17,9 +17,10 @@ Fixtures in `tests/` use the placeholder `@@EMDASH@@`, which the script replaces
 
 ## Releasing
 
-1. Update `CHANGELOG.md` with a `## [X.Y.Z]` section and the pinned version in the `Packages` example under "Use in a repository" in the README, run `verify_commit.sh`, and commit.
-2. Create an annotated tag with `git tag -a vX.Y.Z` and push `main` and the tag together. Pushing the tag is the release decision: the `release` workflow builds `dist/HouseStyle.zip` from tracked files and publishes the GitHub release with that CHANGELOG section as its notes.
+1. Open the version with `scripts/commit-checks open [X.Y.Z]`: it adds a `## [X.Y.Z] - Unreleased` heading to `CHANGELOG.md` and commits it as `chore(release): open X.Y.Z`. Add entries under that heading as changes land.
+2. Before the release, update the pinned version in the `Packages` example under "Use in a repository" in the README, and commit.
+3. Run `scripts/commit-checks release` on a clean `main`. It runs `verify_commit.sh`, dates the heading, commits it as `chore(release): X.Y.Z`, makes the annotated tag `vX.Y.Z`, and pushes `main` and the tag. Pushing the tag is the release decision: the `release` workflow builds `dist/HouseStyle.zip` from tracked files and publishes the GitHub release with that CHANGELOG section as its notes.
 
-Before publishing, the workflow runs the rule tests, rejects a lightweight tag, checks the archive layout, scans the archive, and loads it with `vale sync` to check that two rules alert. It also fails if the CHANGELOG has no section for the tag or if the release already exists. Run it by hand (`gh workflow run release.yml`) to test it: it runs every step except publishing and uploads the zip as a workflow artifact.
+Before publishing, the workflow runs the rule tests, rejects a lightweight tag, checks the archive layout, scans the archive, and loads it with `vale sync` to check that two rules alert. It also fails if the CHANGELOG has no section for the tag or if the release already exists. Run it by hand (`gh workflow run release.yml`) to test it: it takes the newest CHANGELOG heading not marked Unreleased, runs every step except publishing, and uploads the zip as a workflow artifact.
 
 The archive holds one top-level `HouseStyle/` folder, as Vale's [packages documentation](https://docs.vale.sh/keys/packages) requires.
