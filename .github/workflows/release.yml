@@ -29,8 +29,8 @@ jobs:
             tag="$REF_NAME"
             version="${tag#v}"
           else
-            # Test run: use the newest released heading.
-            version=$(grep -m1 -oE '^## \[[0-9]+\.[0-9]+\.[0-9]+\]' CHANGELOG.md | tr -d '#[] ')
+            # Test run: use the newest heading not marked Unreleased.
+            version=$(awk '/^## \[[0-9]+\.[0-9]+\.[0-9]+\]/ && !/Unreleased/ { v = $2; gsub(/[][]/, "", v); print v; exit }' CHANGELOG.md)
             tag="v$version"
           fi
           if ! printf '%s' "$version" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
