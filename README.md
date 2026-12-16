@@ -1,6 +1,6 @@
 # house-style
 
-A [Vale](https://vale.sh) style package for wording, punctuation, and heading checks. Repositories load it at a tagged release, so every project applies the same rules and a rule change reaches them from one place.
+The rules moved to [commit-checks](https://github.com/rubenluthman/commit-checks) 0.8.0, which applies them in every repository that loads it, and they change only there. Tags and releases here keep working for repositories that pin them. This was a [Vale](https://vale.sh) style package for wording, punctuation, and heading checks. Repositories load it at a tagged release, so every project applies the same rules and a rule change reaches them from one place.
 
 ## Scope
 

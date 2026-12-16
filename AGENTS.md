@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Vale style package (`HouseStyle/`) loaded by other repositories through Vale's `Packages` key.
+Vale style package (`HouseStyle/`) loaded by older pins through Vale's `Packages` key. The rules now live in commit-checks (`commit_checks/styles/HouseStyle/`); change them there, not here.
 
 - Word lists live only in `HouseStyle/*.yml`. Every rule needs a `message` stating its reason.
 - The house style paragraph lives only in `README.md`, between the `house-style-paragraph` markers.
